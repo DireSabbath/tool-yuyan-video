@@ -1,0 +1,13 @@
+{
+  "index": 1,
+  "errorType": "偷换概念",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "-5%",
+  "segments": [
+    { "role": "hook", "text": "他说：公司没给你涨工资，是因为把你当自己人。" },
+    { "role": "quote", "text": "「钱可以再谈，但情分没了就没了。」" },
+    { "role": "analysis", "text": "这是偷换概念。把一笔没到手的钱，换成了「被重视」，于是损失看起来像一种奖励。" },
+    { "role": "generalize", "text": "这类说法的结构是一样的：先给你一个损失，再给它换个名字，最后让你自己去感谢它。" },
+    { "role": "closer", "text": "名字换了。钱没变。" }
+  ]
+}
