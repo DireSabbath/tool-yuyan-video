@@ -1,11 +1,11 @@
-# 语言现象记录 — 竖屏逐字视频生成
+> [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [日本語](README.ja.md) | [Português](README.pt.md) | [한국어](README.ko.md) | [العربية](README.ar.md) | [Русский](README.ru.md) | [Italiano](README.it.md)
 
-> [English](README.en.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [日本語](README.ja.md) | [Português](README.pt.md) | [한국어](README.ko.md) | [العربية](README.ar.md) | [Русский](README.ru.md) | [Italiano](README.it.md)
+# Language Phenomenon Notes — Vertical Word-by-Word Video
 
-一条命令出一条 1080x1920 竖屏视频：黑底 + 逐字出现 + 边缘配音 + 顶部错误类型/编号 + 进度条 + 水印。
-没有 python，没有系统 ffmpeg，全部依赖走 npm。
+One command produces one 1080x1920 vertical video: black background + text appearing word by word + voiceover at the edge + error type/number at the top + progress bar + watermark.
+No Python, no system ffmpeg; every dependency comes through npm.
 
-## 一条视频
+## One video
 
 ```bash
 node src/make.mjs clips/001.json            # 配音 + 渲染 + 合成 → out/001.mp4
@@ -13,9 +13,9 @@ node src/make.mjs clips/001.json --skip-tts # 复用已生成的 out/001.mp3（�
 node src/make.mjs clips/001.json --preview  # 只出一张 png，检查排版
 ```
 
-27 秒的片子渲染约 6 秒。
+A 27-second clip renders in about 6 seconds.
 
-## 输入格式
+## Input format
 
 ```json
 {
@@ -33,27 +33,27 @@ node src/make.mjs clips/001.json --preview  # 只出一张 png，检查排版
 }
 ```
 
-role 决定字号/颜色/行距（见 `src/make.mjs` 的 `STYLE` 表）。段时长按字数自动分配。
-注意 JSON 里不能出现半角双引号，引文用「」。
+`role` decides font size, colour and line spacing (see the `STYLE` table in `src/make.mjs`). Segment duration is allocated automatically by character count.
+Note: half-width double quotes must not appear in the JSON; write quotations with 「」.
 
-## 三条硬规则（写稿时不能破）
+## Three hard rules (never broken while writing the script)
 
-1. **角色化，不指名。** 只写「他」「某公司」「某 HR」，不写任何真实 ID、头像、时间、地点、单位。
-2. **单条一件事，不合集。** 「年度精选」「语录库」会触发汇编权，也会被判搬运。
-3. **找错误类型，不找蠢话。** 一个错误类型 = 一个可复用系列，比一条爆款值钱。
+1. **Use roles, never names.** Write only 「他」「某公司」「某 HR」; never a real ID, avatar, time, place or organization.
+2. **One topic per piece, no compilations.** 「年度精选」「语录库」 trigger the compilation right and are judged as re-uploading.
+3. **Find the error type, not the stupid remark.** One error type = one reusable series, worth more than a single viral hit.
 
-## 验证标准
+## Success criteria
 
-同风格连出 5 条，只看**完播率**和**条均涨粉**：
-- 完播 > 40% 且条均涨粉 > 粉丝数 0.5% → 继续，加量。
-- 否则换风格签名，别换素材。
+Publish 5 pieces in the same style; look only at **completion rate** and **followers gained per piece**:
+- completion > 40% and followers gained per piece > 0.5% of the follower count → continue, increase volume.
+- otherwise change the style signature, not the material.
 
-20 条之前不判断这个方向。
+Do not judge this direction before 20 pieces.
 
-## 环境备注
+## Environment notes
 
-- ffmpeg：`@ffmpeg-installer/ffmpeg`（走 npm 源，不需要 GitHub 下载，不需要管理员权限）
-- 画笔：`@napi-rs/canvas`（免编译，无 native 构建）
-- 配音：`msedge-tts`（Edge 朗读接口，免费无 key，仅服务端可用）
-- 字体：直接读 `C:/Windows/Fonts` 的 simhei.ttf / msyh.ttc
-- 无 ffprobe，音频时长从 `ffmpeg -i` 的 stderr 里解析
+- ffmpeg: `@ffmpeg-installer/ffmpeg` (installed from the npm registry, no GitHub download and no admin rights needed)
+- Canvas: `@napi-rs/canvas` (no compilation, no native build)
+- Voiceover: `msedge-tts` (Edge read-aloud endpoint, free and keyless, server side only)
+- Fonts: read directly from `C:/Windows/Fonts`, simhei.ttf / msyh.ttc
+- No ffprobe; audio duration is parsed from the stderr of `ffmpeg -i`
