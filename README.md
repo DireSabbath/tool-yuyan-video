@@ -1,5 +1,7 @@
 # 语言现象记录 — 竖屏逐字视频生成
 
+> [English](README.en.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [日本語](README.ja.md) | [Português](README.pt.md) | [한국어](README.ko.md) | [العربية](README.ar.md) | [Русский](README.ru.md) | [Italiano](README.it.md)
+
 一条命令出一条 1080x1920 竖屏视频：黑底 + 逐字出现 + 边缘配音 + 顶部错误类型/编号 + 进度条 + 水印。
 没有 python，没有系统 ffmpeg，全部依赖走 npm。
 
